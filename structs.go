@@ -131,6 +131,10 @@ type Session struct {
 	// callback must not block or call methods that acquire the session lock.
 	DispatchObserver func(*Event)
 
+	// DisconnectObserver observes the loss of an open gateway before the session
+	// can reconnect. Set it before Open, with the same constraints as DispatchObserver.
+	DisconnectObserver func()
+
 	// The websocket connection.
 	wsConn *websocket.Conn
 

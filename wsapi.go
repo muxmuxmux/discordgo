@@ -1210,6 +1210,9 @@ func (s *Session) CloseWithCode(closeCode websocket.StatusCode) (err error) {
 		s.wsConnCtx = nil
 		s.wsConnCancel = nil
 		s.closeZLib()
+		if s.DisconnectObserver != nil {
+			s.DisconnectObserver()
+		}
 	}
 
 	s.Unlock()
