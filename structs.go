@@ -126,6 +126,11 @@ type Session struct {
 
 	EventHandler func(any)
 
+	// DispatchObserver observes successfully decoded gateway dispatches in sequence,
+	// after EventHandler. Set it before Open. The event is read-only and the
+	// callback must not block or call methods that acquire the session lock.
+	DispatchObserver func(*Event)
+
 	// The websocket connection.
 	wsConn *websocket.Conn
 

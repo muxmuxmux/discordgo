@@ -897,6 +897,9 @@ func (s *Session) onEvent(messageType websocket.MessageType, message []byte, isO
 
 	// For legacy reasons, we send the raw event also, this could be useful for handling unknown events.
 	s.handleEvent(eventEventType, e)
+	if err == nil && e.Struct != nil && s.DispatchObserver != nil {
+		s.DispatchObserver(e)
+	}
 
 	return e, nil
 }
